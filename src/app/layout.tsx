@@ -28,34 +28,7 @@ export default function RootLayout({
           <WhatsAppBubble />
           < BookingModal />
           </LenisProvider>
-          < script
-  dangerouslySetInnerHTML = {{
-    __html: `
-              document.addEventListener("DOMContentLoaded", () => {
-                const params = new URLSearchParams(window.location.search);
-                
-                const defaults = {
-                  name: "Luxury Beauty Salon",
-                  title: "Premium Beauty Services",
-                  subtitle: "Professional Hair, Skin & Makeup"
-                };
-
-                const updateElement = (id, paramKey) => {
-                  const el = document.getElementById(id);
-                  if (el) {
-                    el.textContent = params.get(paramKey) || defaults[paramKey];
-                  }
-                };
-
-                updateElement("salonName", "name");
-                updateElement("heroTitle", "title");
-                updateElement("heroSubtitle", "subtitle");
-              });
-            `,
-          }
-}
-        />
-  </body>
-  </html>
+          </body>
+          </html>
   );
 }

@@ -175,12 +175,12 @@ className = {`group relative rounded-[2rem] overflow-hidden cursor-pointer ${car
                             >
   <div className={ `absolute inset-0 bg-gradient-to-t ${card.gradient} z-10` } />
 
-    < div className = "absolute inset-0 z-0" >
+    < div className = "absolute inset-0 z-0 bg-warmwhite" >
       <Image 
-      src={ card.image }
+                                        src={ card.image }
 alt = { card.title }
 fill
-className = "object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+className = "object-cover transition-transform duration-700 group-hover:scale-[1.05] opacity-80 mix-blend-multiply"
 unoptimized
   />
   </div>

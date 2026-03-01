@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { useBookingStore } from '@/store/useBookingStore';
 import { Calendar } from 'lucide-react';
 
+import Image from 'next/image';
+
 const team = [
     { name: 'Sana Raza', title: 'Master Hair Stylist', experience: '12 years', specialty: 'Bridal & Color', bio: "Trained in London, Sana brings international trends to Pakistani brides.", location: 'DHA', image: '/images/Sana Raza.jpeg' },
     { name: 'Fatima Khan', title: 'Skin Specialist', experience: '8 years', specialty: 'Facials & Anti-aging', bio: "Certified dermal therapist specializing in South Asian skin tones.", location: 'Clifton', image: '/images/fatima khan.jpeg' },
@@ -44,6 +46,7 @@ className = "text-center mb-16"
     team.map((member, index) => {
         const isFeatured = index === 0;
         const cardSpan = isFeatured ? 'col-span-2 row-span-2' : 'col-span-1 row-span-1';
+        const initials = member.name.split(' ').map(n => n[0]).join('');
 
         return (
             <motion.div
@@ -56,18 +59,29 @@ transition = {{ type: "spring", stiffness: 300, damping: 30, delay: index * 0.1 
 className = {`group relative bg-cream-100 rounded-[2rem] overflow-hidden flex flex-col cursor-pointer ${cardSpan} ${isFeatured ? 'ring-2 ring-gold/30' : ''}`}
 onClick = {() => openModal()}
                             >
-    {/* Image Area */ }
+    {/* Image Box Area */ }
     < div className = "relative flex-grow w-full bg-gradient-to-br from-blush-200 to-mocha-100 flex items-center justify-center overflow-hidden" >
-        <img 
-                                        src={ member.image }
-alt = { member.name }
-className = "w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-    />
-    { isFeatured && (
+        {
+            member.image ? (
+                <Image
+                src= { member.image }
+                alt={ member.name }
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                unoptimized
+            />
+        ) : (
+    <span className= "font-serif text-6xl md:text-8xl text-mocha-300 opacity-50 transform group-hover:scale-110 transition-transform duration-700" >
+    { initials }
+    </span>
+        )}
+{
+    isFeatured && (
         <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-mocha-500 text-xs px-3 py-1.5 rounded-full font-medium shadow-sm flex items-center gap-1.5 z-10" >
             <span>⭐</span> FEATURED ARTIST
                 </div>
-                                    )}
+                                    )
+}
 </div>
 
 {/* Content below image */ }

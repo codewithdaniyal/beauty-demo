@@ -97,27 +97,27 @@ className = "flex flex-col items-center space-y-6 md:space-y-8"
 variants = { itemVariants }
 className = "px-6 py-2 rounded-full border border-champagne-300/60 bg-champagne-100/10 backdrop-blur-sm"
     >
-    <span id="salonName" className = "text-champagne-200 text-[10px] md:text-xs tracking-[0.25em] uppercase font-light" >
-        Luxury Beauty Salon
-            </span>
-            </motion.div>
+    <span className="text-champagne-200 text-[10px] md:text-xs tracking-[0.25em] uppercase font-light" >
+              ✦ Pakistan & apos;s Premier Luxury Beauty Experience ✦
+</span>
+    </motion.div>
 
 {/* B. Main headline */ }
 <motion.h1 
-      id="heroTitle"
-variants = { itemVariants }
-className = "font-serif font-light tracking-tight leading-[0.9] text-cream-100 text-5xl md:text-7xl lg:text-8xl text-center mt-6"
+            variants={ itemVariants }
+className = "flex flex-col font-serif font-light tracking-tight leading-[0.9] text-cream-100"
     >
-    Premium Beauty Services
-        </motion.h1>
+    <span className="text-5xl md:text-7xl lg:text-8xl" > Where Beauty </span>
+        < span className = "text-5xl md:text-7xl lg:text-8xl mt-2 md:mt-4" > Meets </span>
+            < span className = "text-6xl md:text-8xl lg:text-9xl italic font-medium gold-text pt-4 pb-2" > 𝒢race </span>
+                </motion.h1>
 
 {/* C. Subheadline */ }
 <motion.p 
-      id="heroSubtitle"
-variants = { itemVariants }
-className = "max-w-xl text-cream-200/80 text-lg md:text-xl font-light leading-relaxed mt-6 text-center"
+            variants={ itemVariants }
+className = "max-w-xl text-cream-200/80 text-lg md:text-xl font-light leading-relaxed"
     >
-    Professional Hair, Skin & Makeup
+    Expert hair, skin & bridal services across 4 premium locations in Karachi
         </motion.p>
 
 {/* D. CTA Row */ }
